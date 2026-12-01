@@ -10,18 +10,25 @@ const OUTPUT_DIR = resolve(
   process.env.MAKEFUN_OUTPUT_DIR ?? join(SCRIPT_DIR, "output"),
 );
 
-// One line, nothing more: a cat complaining about its human.
-// Grievance: the laptop stole the cat's warm spot. Twist: the cat retaliates
-// by sitting on the keyboard and charging rent in typos.
+// One line, nothing more: a DOG complaining about its human.
+// Grievance, in three beats: (1) years of perfect attendance, yet still
+// graded as a "good boy" like a performance review; (2) no raise, no
+// promotion, bonus paid in kibble; (3) the cat gets the windowsill free.
+// The joke lands on the last beat: the cat is the one getting paid.
 const LINE =
-  "My human's laptop stole my warm spot, so I sit on the keyboard and charge rent in typos.";
+  "Years of perfect attendance, still just a \"good boy\" — no raise, no promotion, my bonus is kibble, and the cat gets the windowsill free.";
 
 function validate(line: string): void {
+  // Single line, no trailing newline, 1-140 chars. The gate counts
+  // characters, so check the exact string that gets written.
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error("entry must be a single line");
+  }
   if (line.length < 1 || line.length > 140) {
     throw new Error(`entry must be 1-140 characters, got ${line.length}`);
   }
-  if (line.trim().length === 0 || line.includes("\n")) {
-    throw new Error("entry must be a single non-blank line");
+  if (line.trim().length === 0) {
+    throw new Error("entry must not be only whitespace");
   }
 }
 
